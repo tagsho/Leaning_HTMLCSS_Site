@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NOIR CAFÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:#0a0a0a; --gray-900:#111111; --gray-800:#1a1a1a; --gray-700:#252525;
+      --gray-400:#666666; --gray-200:#aaaaaa; --white:#f5f5f0;
+      --gold:#c9a96e; --gold-dim:#8a6f45;
+      --font-serif:'Playfair Display',serif; --font-sans:'Noto Sans JP',sans-serif; --font-mono:'DM Mono',monospace;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background-color:var(--black);color:var(--white);font-family:var(--font-sans);font-weight:300;line-height:1.8;overflow-x:hidden;cursor:none;}
+    a{color:inherit;text-decoration:none;}
+    .cursor{width:8px;height:8px;background-color:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+    .cursor-ring{width:32px;height:32px;border:1px solid rgba(201,169,110,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+    a,button{cursor:none;}
+
+    /* ── Nav（共通・完成済み） ── */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.8rem 3rem;background-color:rgba(10,10,10,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-700);}
+    .nav-logo{font-family:var(--font-serif);font-size:1.3rem;font-weight:700;letter-spacing:0.35em;}
+    .nav-right{display:flex;align-items:center;gap:2.5rem;}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s;}
+    .nav-links a:hover,.nav-links a.active{opacity:1;}
+    .nav-reserve{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.6rem 1.4rem;border:1px solid rgba(255,255,255,0.3);color:var(--white);background:transparent;text-decoration:none;transition:all 0.25s;}
+    .nav-reserve:hover{background-color:var(--white);color:var(--black);}
+    .hamburger{display:none;flex-direction:column;gap:6px;background:none;border:none;}
+    .hamburger span{display:block;width:22px;height:1px;background-color:var(--white);}
+
+    /* ── ボタン（共通） ── */
+    .btn-ghost{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 2rem;border:1px solid rgba(255,255,255,0.3);color:var(--white);background:transparent;text-decoration:none;transition:all 0.25s;display:inline-block;}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+    .btn-fill{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 2rem;background-color:var(--gold);color:var(--black);border:1px solid var(--gold);text-decoration:none;transition:all 0.25s;display:inline-block;}
+    .btn-fill:hover{background-color:transparent;color:var(--gold);}
+
+    /* ── 共通パーツ ── */
+    .section-eyebrow{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.8rem;}
+
+
+    /* ============================================================
+       ページヒーロー
+    ============================================================ */
+    .page-hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      /* ▼ Q1: コンテンツを下寄せにする */
+      justify-content: /* TODO */;
+      padding: 9rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gray-700);
+    }
+
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      /* ▼ Q2: 2つの背景を重ねる（カンマ区切り）
+               1枚目: radial-gradient(ellipse 50% 70% at 80% 30%, rgba(201,169,110,0.07) 0%, transparent 60%)
+               2枚目: linear-gradient(to bottom, var(--gray-900) 0%, var(--black) 100%) */
+      background: /* TODO */,
+                  /* TODO */;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--gray-700) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--gray-700) 1px, transparent 1px);
+      /* ▼ Q3: 80px × 80px のグリッド間隔にする */
+      background-size: /* TODO */;
+      /* ▼ Q4: 透明度を 0.12 にする */
+      opacity: /* TODO */;
+    }
+
+    .page-hero-inner {
+      position: relative;
+      /* ▼ Q5: 背景の上に重ねるため z-index を 1 にする */
+      z-index: /* TODO */;
+      max-width: 1300px; margin: 0 auto; width: 100%;
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.25em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      /* ▼ Q6: 幅 40px・高さ 1px の横線を作る */
+      width: /* TODO */;
+      height: /* TODO */;
+      background-color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(4rem, 8vw, 9rem);
+      font-weight: 700; line-height: 0.9; letter-spacing: -0.02em;
+    }
+    .page-hero h1 em {
+      font-style: italic; font-weight: 400; color: var(--gray-400);
+      /* ▼ Q7: ブロック要素にして改行させる */
+      display: /* TODO */;
+    }
+    .page-hero-desc { font-size: 0.85rem; color: var(--gray-400); line-height: 2; margin-top: 2rem; max-width: 400px; }
+
+
+    /* ============================================================
+       ストーリーセクション
+    ============================================================ */
+    .story-section { padding: 8rem 3rem; max-width: 1300px; margin: 0 auto; }
+
+    .story-inner {
+      /* ▼ Q8: 2カラムのグリッド（1fr 1fr）・gap: 7rem・縦中央揃え */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: /* TODO */;
+      align-items: /* TODO */;
+    }
+
+    .story-img {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #1a1208, #0d0d0d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; position: relative; overflow: hidden;
+      /* ▼ Q9: var(--gray-700) で 1px のボーダーを付ける */
+      border: /* TODO */;
+    }
+    .story-img::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 40% 40%, rgba(201,169,110,0.12) 0%, transparent 60%); }
+    .story-caption { position:absolute; bottom:1.5rem; left:1.5rem; right:1.5rem; font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.15em; color:rgba(245,245,240,0.4); text-transform:uppercase; }
+
+    .story-num {
+      position: absolute; top: -1.5rem; right: -1.5rem;
+      font-family: var(--font-serif); font-size: 10rem; font-weight: 700;
+      /* ▼ Q10: ほぼ透明な白（rgba で opacity 3%）にする */
+      color: /* TODO */;
+      line-height: 1; user-select: none;
+    }
+
+    .story-text h2 { font-family:var(--font-serif); font-size:clamp(2rem,3vw,3.5rem); font-weight:400; line-height:1.2; margin-bottom:2rem; }
+    .story-text h2 em { font-style:italic; color:var(--gold); }
+    .story-text p { font-size:0.85rem; color:var(--gray-400); line-height:2.1; margin-bottom:1.2rem; }
+
+    .story-pull {
+      font-family: var(--font-serif); font-size: 1.3rem;
+      font-style: italic; color: var(--gray-200);
+      /* ▼ Q11: 左に 1px solid var(--gold) のボーダーを引く */
+      border-left: /* TODO */;
+      padding-left: 1.5rem; margin: 2rem 0; line-height: 1.6;
+    }
+
+
+    /* ============================================================
+       バリュー（4つの約束）
+    ============================================================ */
+    .values-section { background-color:var(--gray-900); border-top:1px solid var(--gray-700); border-bottom:1px solid var(--gray-700); padding:8rem 3rem; }
+    .values-inner { max-width:1300px; margin:0 auto; }
+    .values-inner h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,4rem); font-weight: 400;
+      /* ▼ Q12: 下に 4rem のマージン */
+      margin-bottom: /* TODO */;
+    }
+    .values-inner h2 em { font-style:italic; color:var(--gold); }
+
+    .values-grid {
+      /* ▼ Q13: 4カラムのグリッド（repeat(4, 1fr)）
+               gap: 1px / background: var(--gray-700) / border も同様 */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: /* TODO */;
+      background-color: /* TODO */;
+      border: 1px solid var(--gray-700);
+    }
+
+    .value-item { background-color:var(--gray-900); padding:2.5rem; transition:background-color 0.3s; }
+    .value-item:hover { background-color:var(--gray-800); }
+
+    .value-num {
+      font-family:var(--font-serif); font-size:3.5rem; font-weight:700;
+      /* ▼ Q14: ゴールドを 15% の透明度で表示する（rgba） */
+      color: /* TODO */;
+      line-height:1; margin-bottom:1.5rem;
+    }
+    .value-item h3 { font-family:var(--font-serif); font-size:1.2rem; font-weight:400; margin-bottom:0.8rem; }
+    .value-item p { font-size:0.8rem; color:var(--gray-400); line-height:1.8; }
+
+
+    /* ============================================================
+       プロセスセクション
+    ============================================================ */
+    .process-section { padding:8rem 3rem; max-width:1300px; margin:0 auto; }
+    .process-section h2 { font-family:var(--font-serif); font-size:clamp(2rem,3.5vw,4rem); font-weight:400; margin-bottom:5rem; }
+    .process-section h2 em { font-style:italic; color:var(--gray-400); }
+    .process-list { display:flex; flex-direction:column; }
+
+    .process-item {
+      /* ▼ Q15: 「60px 1fr 1fr」の3カラムグリッド・gap: 3rem */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: /* TODO */;
+      align-items: start;
+      padding: 2.5rem 0;
+      /* ▼ Q16: 上に 1px solid var(--gray-700) のボーダー */
+      border-top: /* TODO */;
+    }
+    .process-item:last-child { border-bottom:1px solid var(--gray-700); }
+    .process-idx { font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.12em; color:var(--gold-dim); padding-top:0.2rem; }
+    .process-item h3 { font-family:var(--font-serif); font-size:1.4rem; font-weight:400; }
+    .process-item p { font-size:0.82rem; color:var(--gray-400); line-height:1.9; }
+
+
+    /* ============================================================
+       チームセクション
+    ============================================================ */
+    .team-section { background-color:var(--gray-900); border-top:1px solid var(--gray-700); padding:8rem 3rem; }
+    .team-inner { max-width:1300px; margin:0 auto; }
+    .team-inner h2 { font-family:var(--font-serif); font-size:clamp(2rem,3.5vw,4rem); font-weight:400; margin-bottom:4rem; }
+
+    .team-grid {
+      /* ▼ Q17: 3カラムのグリッド（repeat(3, 1fr)）
+               gap: 1px / background: var(--gray-700) / border も同様 */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: 1px;
+      background-color: var(--gray-700);
+      border: 1px solid var(--gray-700);
+    }
+
+    .team-card { background-color:var(--gray-900); overflow:hidden; transition:background-color 0.3s; }
+    .team-card:hover { background-color:var(--gray-800); }
+
+    .team-img {
+      /* ▼ Q18: 正方形（1:1）のアスペクト比にする */
+      aspect-ratio: /* TODO */;
+      display:flex; align-items:center; justify-content:center; font-size:5rem;
+    }
+    .team-card:nth-child(1) .team-img { background:linear-gradient(135deg,#1a1208,#251a0e); }
+    .team-card:nth-child(2) .team-img { background:linear-gradient(135deg,#0d1208,#12180e); }
+    .team-card:nth-child(3) .team-img { background:linear-gradient(135deg,#120d08,#1a100a); }
+    .team-body { padding:2rem 2rem 2.5rem; }
+    .team-role { font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.15em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:0.4rem; }
+    .team-name { font-family:var(--font-serif); font-size:1.3rem; font-weight:400; margin-bottom:0.8rem; }
+    .team-bio { font-size:0.8rem; color:var(--gray-400); line-height:1.8; }
+
+
+    /* ============================================================
+       CTAセクション
+    ============================================================ */
+    .cta-section {
+      padding: 8rem 3rem;
+      /* ▼ Q19: テキストを中央揃えにする */
+      text-align: /* TODO */;
+      border-top: 1px solid var(--gray-700);
+    }
+    .cta-section h2 { font-family:var(--font-serif); font-size:clamp(2.5rem,5vw,5.5rem); font-weight:400; line-height:1.1; margin-bottom:1.5rem; }
+    .cta-section h2 em { font-style:italic; color:var(--gold); }
+    .cta-section p { font-size:0.82rem; color:var(--gray-400); margin-bottom:2.5rem; }
+    .cta-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      /* ▼ Q20: ボタンを中央に配置する */
+      justify-content: /* TODO */;
+    }
+
+
+    /* ── Footer（共通・完成済み） ── */
+    footer{background-color:var(--gray-900);border-top:1px solid var(--gray-700);padding:4rem 3rem 2rem;}
+    .footer-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--gray-700);margin-bottom:2rem;}
+    .footer-logo{font-family:var(--font-serif);font-size:1.8rem;letter-spacing:0.25em;margin-bottom:0.8rem;}
+    .footer-tagline{font-size:0.8rem;color:var(--gray-400);line-height:1.8;}
+    .footer-nav h4{font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.2em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1.2rem;}
+    .footer-nav ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem;}
+    .footer-nav a{font-size:0.82rem;color:var(--gray-400);transition:color 0.2s;}
+    .footer-nav a:hover{color:var(--white);}
+    .footer-bottom{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.62rem;color:var(--gray-700);flex-wrap:wrap;gap:1rem;}
+
+    @media(max-width:900px){
+      body{cursor:auto;} .cursor,.cursor-ring{display:none;} a,button{cursor:pointer;}
+      .nav{padding:1.2rem 1.5rem;}
+      .nav-links{display:none;}
+      .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background-color:var(--black);align-items:center;justify-content:center;gap:2.5rem;z-index:99;}
+      .nav-links.open a{font-size:1rem;}
+      .hamburger{display:flex;z-index:101;position:relative;} .nav-reserve{display:none;}
+      .page-hero,.story-section,.values-section,.process-section,.team-section,.cta-section{padding-left:1.5rem;padding-right:1.5rem;}
+      .story-inner{grid-template-columns:1fr;gap:3rem;}
+      .values-grid{grid-template-columns:1fr 1fr;}
+      .process-item{grid-template-columns:40px 1fr;} .process-item p{grid-column:2;}
+      .team-grid{grid-template-columns:1fr;}
+      .footer-inner{grid-template-columns:1fr 1fr;gap:2rem;} footer{padding:3rem 1.5rem 2rem;}
+    }
+    @media(max-width:600px){.values-grid{grid-template-columns:1fr;} .footer-inner{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <header>
+    <nav class="nav">
+      <a href="index.html" class="nav-logo">NOIR</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <!-- ▼ Q21: このページ（About）に active クラスを付ける -->
+        <li><a href="about.html" class="/* TODO */">About</a></li>
+        <li><a href="contact.html">Visit</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="contact.html" class="nav-reserve">Reserve</a>
+        <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ページヒーロー -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-inner">
+      <!-- ▼ Q22: page-eyebrow クラスの <p> で "About NOIR" を表示する -->
+      <!-- TODO -->
+
+      <!-- ▼ Q23: h1 で "The story" と <em> で "behind the cup." を書く -->
+      <!-- TODO -->
+
+      <p class="page-hero-desc">2019年、南青山の一角に生まれた空間。<br>静寂と、コーヒーの香りだけが漂う場所。</p>
+    </div>
+  </section>
+
+
+  <!-- ストーリーセクション -->
+  <section class="story-section">
+    <div class="story-inner">
+
+      <div class="story-visual">
+        <div class="story-img">
+          ☕
+          <p class="story-caption">Founder Kenji Kurosawa — Roasting since 2019</p>
+        </div>
+        <div class="story-num">01</div>
+      </div>
+
+      <div class="story-text">
+        <p class="section-eyebrow">Origin Story</p>
+        <!-- ▼ Q24: h2 で「余白から」と <em> で「生まれた場所。」を書く -->
+        <!-- TODO -->
+
+        <p>ロンドンのスペシャルティコーヒーシーンで10年修業を積んだ黒澤健二が、「東京にも本物の静けさを持つコーヒー空間を」という思いで2019年に開業しました。</p>
+        <p>物件を見つけたとき、店内はほぼ何もなかった。白い壁と、古いタイルだけ。その余白こそが、NOIRの出発点です。</p>
+
+        <!-- ▼ Q25: story-pull クラスの <blockquote> で引用を表示する
+                 内容: "Coffee should demand nothing from you except your presence." -->
+        <!-- TODO -->
+
+        <p>装飾を最小限に抑え、音楽も流さない。ただコーヒーと対話するための空間を追求しています。</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- バリューセクション -->
+  <section class="values-section">
+    <div class="values-inner">
+      <p class="section-eyebrow">What We Stand For</p>
+      <!-- ▼ Q26: h2 で "Four" と <em> で "principles." を書く -->
+      <!-- TODO -->
+
+      <div class="values-grid">
+
+        <div class="value-item">
+          <!-- ▼ Q27: value-num クラスの div で "01" を表示する -->
+          <!-- TODO -->
+          <h3>Silence</h3>
+          <p>BGMなし。余計な装飾なし。コーヒーとの対話だけが残るミニマルな空間設計。</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <!-- ▼ Q28: h3 で "Precision" を表示する -->
+          <!-- TODO -->
+          <p>豆の重量0.1g単位、湯温0.5℃単位で管理。再現性のある一杯を毎回提供する。</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <h3>Origin</h3>
+          <!-- ▼ Q29: 説明文の <p> を書く
+                   「全ての豆はシングルオリジン。産地・農家・精製方法まで開示したトレーサビリティ。」 -->
+          <!-- TODO -->
+        </div>
+
+        <div class="value-item">
+          <div class="value-num">04</div>
+          <h3>Honesty</h3>
+          <p>豆の個性を活かすため、シロップや大量のミルクは使わない。素材そのものと向き合う。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- プロセスセクション -->
+  <section class="process-section">
+    <p class="section-eyebrow">From Bean to Cup</p>
+    <!-- ▼ Q30: h2 で「一杯が届く」と <em> で「まで。」を書く -->
+    <!-- TODO -->
+
+    <div class="process-list">
+
+      <div class="process-item">
+        <p class="process-idx">01</p>
+        <h3>Sourcing</h3>
+        <p>エチオピア・コロンビア・パナマなど年6か国を直接訪問。農家と長期的なパートナーシップを築きながら、その年の最良のロットのみを選定します。</p>
+      </div>
+
+      <div class="process-item">
+        <p class="process-idx">02</p>
+        <h3>Roasting</h3>
+        <p>毎週金曜日に少量ずつ焙煎。1バッチ最大3kgに限定し、豆の状態を目と耳と鼻で確認しながら仕上げます。焙煎後72時間以内に提供開始。</p>
+      </div>
+
+      <!-- ▼ Q31: 残り2つのプロセスを追加する
+               03 Dialing In — その日の気温・湿度・豆のコンディションによって、挽き目・温度・時間を毎朝調整。「同じレシピ」ではなく「同じ味」を目指します。
+               04 Serving — エスプレッソは専用マシンで、フィルターはハンドポアで。どちらも1オーダー1杯ずつ、スタッフが丁寧に抽出します。 -->
+      <!-- TODO -->
+
+    </div>
+  </section>
+
+
+  <!-- チームセクション -->
+  <section class="team-section">
+    <div class="team-inner">
+      <p class="section-eyebrow">The Team</p>
+      <h2>People behind NOIR</h2>
+
+      <div class="team-grid">
+        <!-- ▼ Q32: team-card を3つ作る
+                 構造: div.team-card > div.team-img（絵文字）+ div.team-body > p.team-role + h3.team-name + p.team-bio
+
+                 1人目: 👨‍🍳 / Founder / Head Roaster / Kenji Kurosawa
+                        ロンドンのMonmouth Coffeeで5年、コペンハーゲンのThe Coffee Collectiveで3年修業。
+                 2人目: 👩‍🍳 / Head Barista / Aoi Shimizu
+                        World Barista Championship 2022 日本代表。エスプレッソ抽出の理論と感覚の両立を追求。
+                 3人目: 🧑‍🍳 / Pastry Chef / Ryo Tanaka
+                        パリのペストリー学校出身。コーヒーと合わせることを前提に設計された菓子を手がける。 -->
+        <!-- TODO -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <!-- ▼ Q33: h2 で "Experience" と <em> で "the silence." を書く -->
+    <!-- TODO -->
+    <p>南青山で、一杯のコーヒーとともに。</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-fill">Reserve a Seat</a>
+      <a href="menu.html" class="btn-ghost">View Menu</a>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-inner">
+      <div><p class="footer-logo">NOIR</p><p class="footer-tagline">Specialty coffee in the heart of<br>Minami-Aoyama, Tokyo.<br>Open since 2019.</p></div>
+      <nav class="footer-nav"><h4>Menu</h4><ul><li><a href="menu.html">Espresso</a></li><li><a href="menu.html">Filter Coffee</a></li><li><a href="menu.html">Seasonal</a></li><li><a href="menu.html">Food & Sweets</a></li></ul></nav>
+      <nav class="footer-nav"><h4>About</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="about.html">Philosophy</a></li><li><a href="about.html">Team</a></li></ul></nav>
+      <nav class="footer-nav"><h4>Visit</h4><ul><li><a href="contact.html">Access</a></li><li><a href="contact.html">Reserve</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Instagram</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 NOIR Café. All rights reserved.</span>
+      <span>Minami-Aoyama, Tokyo — Est. 2019</span>
+    </div>
+  </footer>
+
+  <script>
+    const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+    function animateRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing);}
+    animateRing();
+    const btn=document.getElementById('hamburgerBtn'),links=document.getElementById('navLinks');
+    btn.addEventListener('click',()=>links.classList.toggle('open'));
+  </script>
+</body>
+</html>
