@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR CAFÉ — Tokyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+
+    /* ============================================================
+       CSS変数（カラーパレット・フォント）
+       サイト全体で使い回す値を :root に定義する
+    ============================================================ */
+    :root {
+      --black:    #0a0a0a;
+      --gray-900: #111111;
+      --gray-800: #1a1a1a;
+      --gray-700: #252525;
+      --gray-400: #666666;
+      --gray-200: #aaaaaa;
+      --white:    #f5f5f0;
+      --gold:     #c9a96e;
+      --gold-dim: #8a6f45;
+
+      /* ▼ Q1: フォント変数を3つ定義する
+            serif系、sans-serif系、monospace系
+            使用フォント: Playfair Display / Noto Sans JP / DM Mono   */
+      --font-serif: /* TODO: 'Playfair Display', ??? */;
+      --font-sans:  /* TODO: 'Noto Sans JP', ??? */;
+      --font-mono:  /* TODO: 'DM Mono', ??? */;
+    }
+
+
+    /* ============================================================
+       リセット & ベーススタイル
+    ============================================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      /* ▼ Q2: ボックスサイズの計算方法を border-box にする */
+      box-sizing: /* TODO */;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      /* ▼ Q3: 背景色を var(--black)、文字色を var(--white) にする */
+      background-color: /* TODO */;
+      color:            /* TODO */;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a {
+      color: inherit;
+      /* ▼ Q4: リンクの下線を消す */
+      text-decoration: /* TODO */;
+    }
+
+
+    /* ============================================================
+       カスタムカーソル
+    ============================================================ */
+    .cursor {
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold);
+      /* ▼ Q5: 真円にする（値は？） */
+      border-radius: /* TODO */;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(201,169,110,0.4);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+
+    a, button { cursor: none; }
+
+
+    /* ============================================================
+       ナビゲーション
+    ============================================================ */
+    .nav {
+      /* ▼ Q6: 画面上部に固定表示する（スクロールしても動かない） */
+      position: /* TODO */;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+
+      /* ▼ Q7: Flexboxで横並び・両端配置・縦中央揃えにする（3つ） */
+      display:         /* TODO */;
+      justify-content: /* TODO */;
+      align-items:     /* TODO */;
+
+      padding: 1.8rem 3rem;
+      background-color: rgba(10,10,10,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-700);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+    }
+
+    .nav-links {
+      display: flex;
+      /* ▼ Q8: リンク間のすき間を 2.5rem にする */
+      gap: /* TODO */;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      /* ▼ Q9: 半透明（50%）にして、0.2s のトランジションを設定 */
+      opacity: /* TODO */;
+      transition: /* TODO */;
+    }
+
+    /* ▼ Q10: ホバー時と active クラスのときは完全不透明にする */
+    .nav-links a:hover,
+    .nav-links a.active { opacity: /* TODO */; }
+
+    .nav-reserve {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      background: transparent;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .nav-reserve:hover { background-color: var(--white); color: var(--black); }
+
+    /* ▼ Q11: ハンバーガーボタンは初期状態で非表示にする */
+    .hamburger {
+      display: /* TODO */;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span { display: block; width: 22px; height: 1px; background-color: var(--white); }
+
+
+    /* ============================================================
+       ヒーローセクション
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      /* ▼ Q12: 左右2カラムのグリッドにする（同じ幅） */
+      display: /* TODO */;
+      grid-template-columns: /* TODO */;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      /* ▼ Q13: 子要素を縦方向（列）に並べる */
+      flex-direction: /* TODO */;
+      justify-content: flex-end;
+      padding: 9rem 3rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* 横線の疑似要素装飾 */
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      /* ▼ Q14: 高さ1pxの横線にする */
+      height: /* TODO */;
+      background-color: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      /* ▼ Q15: clamp() でレスポンシブなフォントサイズを設定する
+               最小: 4rem、推奨: 7vw、最大: 7.5rem */
+      font-size: /* TODO */;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 em { display: block; font-style: italic; font-weight: 400; color: var(--gray-200); }
+
+    .hero-desc {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      line-height: 1.9;
+      max-width: 340px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      /* ▼ Q16: 幅が足りないとき折り返す */
+      flex-wrap: /* TODO */;
+    }
+
+    /* ゴールド塗りボタン */
+    .btn-fill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      /* ▼ Q17: 背景色を var(--gold) にする */
+      background-color: /* TODO */;
+      color: var(--black);
+      border: 1px solid var(--gold);
+      transition: all 0.25s;
+    }
+    .btn-fill:hover { background-color: transparent; color: var(--gold); }
+
+    /* 枠線のゴーストボタン */
+    .btn-ghost {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      background: transparent;
+      transition: all 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-right { position: relative; overflow: hidden; }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #1a1208 0%, #0d0d0d 40%, #1a0d0d 100%);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(201,169,110,0.12) 0%, transparent 70%);
+    }
+    .hero-img-frame {
+      position: absolute; inset: 3rem 2rem;
+      border: 1px solid rgba(201,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-img-inner {
+      font-size: 8rem;
+      opacity: 0.4;
+      /* ▼ Q18: 「float」アニメーションを 6s・ease-in-out・無限ループで再生する */
+      animation: /* TODO */;
+    }
+
+    /* float アニメーション定義 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      /* ▼ Q19: 50% のとき上に 12px 移動させる */
+      50% { transform: /* TODO */; }
+    }
+
+    .hero-rotate-text {
+      position: absolute; bottom: 3rem; right: -1.5rem;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.25em; color: rgba(201,169,110,0.4);
+      text-transform: uppercase; transform: rotate(180deg);
+    }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.2em; color: var(--gray-400); text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gray-400), transparent);
+      animation: scrollDown 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+
+    /* ============================================================
+       マーキー（流れるテキスト帯）
+    ============================================================ */
+    .marquee-wrap {
+      border-top: 1px solid var(--gray-700);
+      border-bottom: 1px solid var(--gray-700);
+      padding: 1rem 0;
+      overflow: hidden;
+      background-color: var(--gray-900);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      white-space: nowrap;
+      /* ▼ Q20: 「marquee」アニメーションを 20s・linear・無限ループで再生 */
+      animation: /* TODO */;
+    }
+
+    .marquee-item {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.2em; color: var(--gray-400);
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .marquee-item span { color: var(--gold); margin-right: 4rem; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      /* ▼ Q21: 左に要素の半分（-50%）ずらして終わる */
+      to   { transform: /* TODO */; }
+    }
+
+
+    /* ============================================================
+       メニューフィーチャーセクション
+    ============================================================ */
+    .menu-feature { padding: 8rem 3rem; max-width: 1300px; margin: 0 auto; }
+
+    .section-header {
+      /* ▼ Q22: Flexboxで横並び・両端配置・下揃え */
+      display: flex;
+      justify-content: /* TODO */;
+      align-items: /* TODO */;
+      margin-bottom: 4rem; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.25em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-eyebrow::before { content: '01'; color: rgba(201,169,110,0.3); }
+
+    .section-title-large {
+      font-family: var(--font-serif);
+      /* ▼ Q23: clamp() で最小 2.5rem、推奨 4vw、最大 4.5rem */
+      font-size: /* TODO */;
+      font-weight: 400; line-height: 1.1;
+    }
+    .section-title-large em { font-style: italic; color: var(--gray-400); }
+
+    .see-all-link {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.15em; color: var(--gray-400);
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.6rem;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .see-all-link::after { content: '→'; }
+    .see-all-link:hover { color: var(--gold); }
+
+    /* メニューグリッド */
+    .menu-feat-grid {
+      /* ▼ Q24: 「2fr 1fr 1fr」の3カラムグリッドにする */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      grid-template-rows: auto auto;
+      gap: 1px;
+      background-color: var(--gray-700);
+      border: 1px solid var(--gray-700);
+    }
+
+    .menu-feat-item {
+      background-color: var(--black); position: relative;
+      overflow: hidden; transition: background-color 0.3s;
+    }
+    .menu-feat-item:hover { background-color: var(--gray-900); }
+
+    /* ▼ Q25: .large は縦2行ぶんにまたがる */
+    .menu-feat-item.large { grid-row: /* TODO */; }
+
+    .menu-feat-img { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .menu-feat-item.large .menu-feat-img { aspect-ratio: auto; min-height: 320px; font-size: 7rem; }
+    .menu-feat-item:nth-child(1) .menu-feat-img { background: linear-gradient(135deg, #1a1208, #2a1e0e); }
+    .menu-feat-item:nth-child(2) .menu-feat-img { background: linear-gradient(135deg, #0d1a0d, #0a1208); }
+    .menu-feat-item:nth-child(3) .menu-feat-img { background: linear-gradient(135deg, #1a0d0d, #12080a); }
+    .menu-feat-item:nth-child(4) .menu-feat-img { background: linear-gradient(135deg, #0d0d1a, #08080f); }
+    .menu-feat-item:nth-child(5) .menu-feat-img { background: linear-gradient(135deg, #1a1208, #12100a); }
+    .menu-feat-body { padding: 1.5rem 2rem 2rem; }
+    .menu-feat-tag { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.15em; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .menu-feat-name { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.4rem; }
+    .menu-feat-item:not(.large) .menu-feat-name { font-size: 1rem; }
+    .menu-feat-desc { font-size: 0.8rem; color: var(--gray-400); line-height: 1.7; margin-bottom: 1rem; }
+    .menu-feat-price { font-family: var(--font-serif); font-size: 1.3rem; color: var(--gold); }
+    .menu-feat-price small { font-family: var(--font-mono); font-size: 0.65rem; color: var(--gray-400); margin-left: 0.3rem; }
+
+
+    /* ============================================================
+       フィロソフィーセクション
+    ============================================================ */
+    .philosophy {
+      background-color: var(--gray-900); padding: 8rem 3rem;
+      border-top: 1px solid var(--gray-700); border-bottom: 1px solid var(--gray-700);
+    }
+    .philosophy-inner {
+      max-width: 1300px; margin: 0 auto;
+      /* ▼ Q26: 2カラムのグリッド（1fr 1fr）・gap: 6rem */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: /* TODO */;
+      align-items: center;
+    }
+
+    .phil-img {
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #1a1208 0%, #0d0d0d 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9rem; position: relative; overflow: hidden;
+    }
+    .phil-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 40% 40%, rgba(201,169,110,0.15) 0%, transparent 60%);
+    }
+    .phil-corner { position: absolute; width: 40px; height: 40px; }
+    .phil-corner.tl { top: -1rem; left: -1rem; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+    .phil-corner.br { bottom: -1rem; right: -1rem; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+    .phil-number { position: absolute; bottom: -2.5rem; right: -2rem; font-family: var(--font-serif); font-size: 8rem; font-weight: 700; color: rgba(255,255,255,0.03); line-height: 1; user-select: none; }
+
+    .philosophy-text .section-eyebrow::before { content: '02'; }
+    .philosophy-text h2 { font-family: var(--font-serif); font-size: clamp(2.2rem, 3.5vw, 3.8rem); font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem; }
+    /* ▼ Q27: h2 の em を var(--gold) カラーにする */
+    .philosophy-text h2 em { font-style: italic; color: /* TODO */; }
+    .philosophy-text p { font-size: 0.85rem; color: var(--gray-400); line-height: 2; margin-bottom: 1rem; }
+
+    .philosophy-stats {
+      display: flex; gap: 2.5rem;
+      margin-top: 2.5rem; padding-top: 2.5rem;
+      border-top: 1px solid var(--gray-700);
+    }
+    .stat-num { font-family: var(--font-serif); font-size: 2.5rem; color: var(--gold); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; color: var(--gray-400); text-transform: uppercase; }
+
+
+    /* ============================================================
+       お知らせセクション
+    ============================================================ */
+    .news-section { padding: 8rem 3rem; max-width: 1300px; margin: 0 auto; }
+    .news-section .section-eyebrow::before { content: '03'; }
+    .news-list { border-top: 1px solid var(--gray-700); }
+
+    .news-item {
+      /* ▼ Q28: 「130px 100px 1fr auto」の4カラムグリッド・gap: 2rem */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      align-items: center; gap: /* TODO */;
+      padding: 1.5rem 0; border-bottom: 1px solid var(--gray-700);
+      transition: padding-left 0.2s;
+    }
+    .news-item:hover { padding-left: 0.5rem; }
+    .news-date { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gray-400); }
+    .news-cat { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.7rem; }
+    .news-cat.info  { border: 1px solid var(--gray-700); color: var(--gray-400); }
+    .news-cat.event { border: 1px solid var(--gold-dim); color: var(--gold); }
+    /* ▼ Q29: .new は背景 var(--gold)・文字 var(--black) */
+    .news-cat.new   { background-color: /* TODO */; color: /* TODO */; }
+    .news-title-text { font-size: 0.88rem; color: var(--gray-200); font-weight: 300; transition: color 0.2s; }
+    .news-item:hover .news-title-text { color: var(--white); }
+    .news-arrow { font-size: 0.8rem; color: var(--gray-700); transition: color 0.2s, transform 0.2s; }
+    .news-item:hover .news-arrow { color: var(--gold); transform: translateX(4px); }
+
+
+    /* ============================================================
+       予約ストリップ
+    ============================================================ */
+    .reservation-strip {
+      /* ▼ Q30: 背景色を var(--gold) にする */
+      background-color: /* TODO */;
+      padding: 3.5rem 3rem;
+      display: flex; align-items: center;
+      /* ▼ Q31: 両端配置にする */
+      justify-content: /* TODO */;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .reservation-strip h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 400; color: var(--black); }
+    .reservation-strip h2 em { font-style: italic; }
+    .strip-right { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .strip-info { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(10,10,10,0.6); line-height: 1.6; }
+    .btn-dark { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.9rem 2.2rem; background-color: var(--black); color: var(--white); border: none; transition: background-color 0.2s; white-space: nowrap; text-decoration: none; display: inline-block; }
+    .btn-dark:hover { background-color: var(--gray-800); }
+
+
+    /* ============================================================
+       フッター
+    ============================================================ */
+    footer { background-color: var(--gray-900); border-top: 1px solid var(--gray-700); padding: 4rem 3rem 2rem; }
+
+    .footer-inner {
+      max-width: 1300px; margin: 0 auto;
+      /* ▼ Q32: 「1.5fr 1fr 1fr 1fr」の4カラムグリッド */
+      display: grid;
+      grid-template-columns: /* TODO */;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid var(--gray-700); margin-bottom: 2rem;
+    }
+
+    .footer-logo { font-family: var(--font-serif); font-size: 1.8rem; letter-spacing: 0.25em; color: var(--white); margin-bottom: 0.8rem; }
+    .footer-tagline { font-size: 0.8rem; color: var(--gray-400); line-height: 1.8; }
+    .footer-nav h4 { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 1.2rem; }
+    .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-nav a { font-size: 0.82rem; color: var(--gray-400); transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.62rem; color: var(--gray-700); flex-wrap: wrap; gap: 1rem; }
+
+
+    /* ============================================================
+       レスポンシブ（モバイル対応）
+    ============================================================ */
+    @media (max-width: 900px) {
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      a, button { cursor: pointer; }
+      .nav { padding: 1.2rem 1.5rem; }
+
+      /* ▼ Q33: スマホでは通常のナビリンクを非表示にする */
+      .nav-links { display: /* TODO */; }
+
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background-color: var(--black); align-items: center;
+        justify-content: center; gap: 2.5rem; z-index: 99;
+      }
+      .nav-links.open a { font-size: 1rem; }
+
+      /* ▼ Q34: スマホではハンバーガーボタンを表示する */
+      .hamburger { display: /* TODO */; z-index: 101; position: relative; }
+      .nav-reserve { display: none; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      .hero-right { height: 50vw; min-height: 200px; }
+      .menu-feature, .news-section { padding: 5rem 1.5rem; }
+      .menu-feat-grid { grid-template-columns: 1fr 1fr; }
+      .menu-feat-item.large { grid-column: span 2; grid-row: span 1; }
+      .philosophy { padding: 5rem 1.5rem; }
+      .philosophy-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .reservation-strip { padding: 3rem 1.5rem; }
+      footer { padding: 3rem 1.5rem 2rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      .news-item { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+      .news-title-text { grid-column: span 2; }
+      .news-arrow { display: none; }
+      .menu-feat-grid { grid-template-columns: 1fr; }
+      .menu-feat-item.large { grid-column: span 1; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============================================================
+       ナビゲーション
+  ============================================================ -->
+  <header>
+    <nav class="nav">
+
+      <!-- ▼ Q35: ロゴリンク。href="index.html"、class="nav-logo" を設定する -->
+      <a href="/* TODO */" class="/* TODO */">NOIR</a>
+
+      <!-- ▼ Q36: nav-links / id="navLinks" のリスト。
+               Home（active）/ Menu / About / Visit の4リンクを作る
+               active クラスはこのページ（Home）のみに付ける -->
+      <ul class="nav-links" id="navLinks">
+        <!-- TODO: li > a × 4 -->
+      </ul>
+
+      <div class="nav-right">
+        <a href="contact.html" class="nav-reserve">Reserve</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+          <!-- ▼ Q37: ハンバーガーの線を <span> × 3 で作る -->
+          <!-- TODO -->
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       ヒーローセクション
+  ============================================================ -->
+  <section class="hero">
+
+    <div class="hero-left">
+      <p class="hero-eyebrow">Tokyo, Minami-Aoyama</p>
+
+      <!-- ▼ Q38: h1 で "Taste" と、<em> で "the dark." を書く -->
+      <!-- TODO -->
+
+      <p class="hero-desc">
+        深夜のような静けさと、光のような一杯を。<br>
+        NOIRは南青山に佇む、大人のための珈琲空間です。
+      </p>
+
+      <div class="hero-actions">
+        <!-- ▼ Q39: btn-fill で "View Menu"（href="menu.html"） -->
+        <!-- TODO -->
+        <!-- ▼ Q40: btn-ghost で "Our Story"（href="about.html"） -->
+        <!-- TODO -->
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-bg"></div>
+      <div class="hero-img-frame">
+        <!-- ▼ Q41: hero-img-inner クラスの div に ☕ を入れる -->
+        <!-- TODO -->
+      </div>
+      <p class="hero-rotate-text">NOIR Café — Est. 2019 — Minami-Aoyama, Tokyo</p>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       マーキー帯
+  ============================================================ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- ▼ Q42: marquee-item を6種類 × 2セット並べる
+               内容: Specialty Coffee / Single Origin / Hand Drip /
+                     Seasonal Menu / Tokyo Roast / Open 8:00
+               ✦ 記号は <span> で囲む。ループのため同じ内容を2周書く -->
+      <!-- TODO -->
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       メニューフィーチャーセクション
+  ============================================================ -->
+  <section class="menu-feature">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Signature Menu</p>
+        <!-- ▼ Q43: section-title-large クラスの h2 で「厳選した」と
+                   <em> で「一杯たち」を書く -->
+        <!-- TODO -->
+      </div>
+      <a href="menu.html" class="see-all-link">Full Menu</a>
+    </div>
+
+    <div class="menu-feat-grid">
+
+      <!-- 大きいカード（large クラス） -->
+      <div class="menu-feat-item large">
+        <div class="menu-feat-img">☕</div>
+        <div class="menu-feat-body">
+          <p class="menu-feat-tag">Signature — Espresso</p>
+          <h3 class="menu-feat-name">NOIR Blend</h3>
+          <p class="menu-feat-desc">エチオピアとコロンビアのシングルオリジン豆を独自にブレンド。深いコクと華やかな余韻が特徴のNOIRを象徴する一杯。</p>
+          <!-- ▼ Q44: menu-feat-price クラスで ¥780 を表示する
+                   <small> タグで「（税込）」を囲む -->
+          <!-- TODO -->
+        </div>
+      </div>
+
+      <!-- 小カード × 4（そのまま使ってOK） -->
+      <div class="menu-feat-item"><div class="menu-feat-img">🍵</div><div class="menu-feat-body"><p class="menu-feat-tag">Cold Brew</p><h3 class="menu-feat-name">Midnight Cold</h3><p class="menu-feat-desc">24時間低温抽出。なめらかでクリーン。</p><p class="menu-feat-price">¥850<small>（税込）</small></p></div></div>
+      <div class="menu-feat-item"><div class="menu-feat-img">🥂</div><div class="menu-feat-body"><p class="menu-feat-tag">Signature</p><h3 class="menu-feat-name">Amber Latte</h3><p class="menu-feat-desc">黒糖とキャラメルの深みあるラテ。</p><p class="menu-feat-price">¥920<small>（税込）</small></p></div></div>
+      <div class="menu-feat-item"><div class="menu-feat-img">🫐</div><div class="menu-feat-body"><p class="menu-feat-tag">Food</p><h3 class="menu-feat-name">Dark Berry Tart</h3><p class="menu-feat-desc">カカオクラストにベリーのコンポート。</p><p class="menu-feat-price">¥680<small>（税込）</small></p></div></div>
+      <div class="menu-feat-item"><div class="menu-feat-img">🍫</div><div class="menu-feat-body"><p class="menu-feat-tag">Sweets</p><h3 class="menu-feat-name">Obsidian Cake</h3><p class="menu-feat-desc">生チョコレートのガトーショコラ。</p><p class="menu-feat-price">¥720<small>（税込）</small></p></div></div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       フィロソフィーセクション
+  ============================================================ -->
+  <section class="philosophy">
+    <div class="philosophy-inner">
+
+      <div class="philosophy-visual">
+        <div class="phil-img">
+          🌑
+          <!-- ▼ Q45: phil-corner の tl（左上）と br（右下）を追加する -->
+          <!-- TODO -->
+        </div>
+        <div class="phil-number">N</div>
+      </div>
+
+      <div class="philosophy-text">
+        <p class="section-eyebrow">Our Philosophy</p>
+        <!-- ▼ Q46: h2 で「静けさの中に」と <em> で「豊かさを。」を書く -->
+        <!-- TODO -->
+        <p>NOIRのコンセプトは「闇の中の光」。雑音を削ぎ落とした空間で、コーヒーと向き合うための時間を提供します。</p>
+        <p>全ての豆は産地と直接契約したシングルオリジン。焙煎は毎週末に少量ずつ、フレッシュな状態でのみ提供します。</p>
+        <div class="philosophy-stats">
+          <!-- ▼ Q47: stat-num と stat-label で3つの数値を表示する
+                   6+ / Origins、2019 / Founded、38 / Seats -->
+          <!-- TODO -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       お知らせセクション
+  ============================================================ -->
+  <section class="news-section">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">News & Events</p>
+        <h2 class="section-title-large">Latest</h2>
+      </div>
+      <a href="#" class="see-all-link">All News</a>
+    </div>
+
+    <ul class="news-list">
+      <li class="news-item">
+        <time class="news-date">2024.03.01</time>
+        <!-- ▼ Q48: news-cat に "new" クラスを追加する -->
+        <span class="news-cat /* TODO */">New</span>
+        <a href="#" class="news-title-text">Spring Collection 2024 — 桜と黒胡椒のエスプレッソ、期間限定販売開始</a>
+        <span class="news-arrow">→</span>
+      </li>
+      <li class="news-item">
+        <time class="news-date">2024.02.20</time>
+        <span class="news-cat event">Event</span>
+        <a href="#" class="news-title-text">3/9(土) Cupping Session — エチオピア ナチュラルプロセス 少人数制体験</a>
+        <span class="news-arrow">→</span>
+      </li>
+      <li class="news-item">
+        <time class="news-date">2024.01.10</time>
+        <!-- ▼ Q49: "info" カテゴリのタグを作る -->
+        <span class="news-cat /* TODO */">Info</span>
+        <a href="#" class="news-title-text">年末年始・2月の特別営業時間のご案内</a>
+        <span class="news-arrow">→</span>
+      </li>
+      <li class="news-item">
+        <time class="news-date">2023.12.15</time>
+        <span class="news-cat event">Event</span>
+        <a href="#" class="news-title-text">NOIR × MONOLITH RECORDS — 音楽とコーヒーの夜、12/22開催</a>
+        <span class="news-arrow">→</span>
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- ============================================================
+       予約ストリップ
+  ============================================================ -->
+  <div class="reservation-strip">
+    <h2>Come in for a<br><em>quiet cup.</em></h2>
+    <div class="strip-right">
+      <div class="strip-info">
+        Mon – Fri 08:00 – 20:00<br>
+        Sat – Sun 09:00 – 19:00<br>
+        Closed on Tuesdays
+      </div>
+      <!-- ▼ Q50: btn-dark クラスの <a> で「Reserve a Seat」ボタンを作る
+               href="contact.html" -->
+      <!-- TODO -->
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       フッター
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <!-- ▼ Q51: footer-logo クラスの <p> で "NOIR" を表示する -->
+        <!-- TODO -->
+        <p class="footer-tagline">Specialty coffee in the heart of<br>Minami-Aoyama, Tokyo.<br>Open since 2019.</p>
+      </div>
+
+      <nav class="footer-nav">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="menu.html">Espresso</a></li>
+          <li><a href="menu.html">Filter Coffee</a></li>
+          <li><a href="menu.html">Seasonal</a></li>
+          <li><a href="menu.html">Food & Sweets</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-nav">
+        <h4>About</h4>
+        <!-- ▼ Q52: ul > li > a × 3 で About ページへのリンクを作る
+                 Our Story / Philosophy / Team（すべて about.html） -->
+        <ul>
+          <!-- TODO -->
+        </ul>
+      </nav>
+
+      <nav class="footer-nav">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="contact.html">Access</a></li>
+          <li><a href="contact.html">Reserve</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </nav>
+
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 NOIR Café. All rights reserved.</span>
+      <span>Minami-Aoyama, Tokyo — Est. 2019</span>
+    </div>
+  </footer>
+
+
+  <script>
+    // カスタムカーソル（完成済み）
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // ▼ Q53: ハンバーガーメニューの開閉を実装する
+    //        #hamburgerBtn をクリックしたとき、#navLinks に "open" クラスをトグルする
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks     = document.getElementById('navLinks');
+    hamburgerBtn.addEventListener('click', () => {
+      /* TODO */
+    });
+  </script>
+
+</body>
+</html>
